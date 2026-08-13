@@ -1,0 +1,139 @@
+{
+  "3c53f21e-e1e4-4988-95b0-889c78c70037": {
+    "id": "3c53f21e-e1e4-4988-95b0-889c78c70037",
+    "projectName": "Python",
+    "inputMode": "paste",
+    "current": {
+      "label": "Current version",
+      "summary": {
+        "projectName": "Python",
+        "fileCount": 1,
+        "totalBytes": 44,
+        "languages": [
+          "Python"
+        ],
+        "files": [
+          {
+            "path": "main.py",
+            "size": 44,
+            "language": "Python"
+          }
+        ],
+        "folders": []
+      }
+    },
+    "previous": null,
+    "createdAt": "2026-08-13T17:06:48.203775+00:00"
+  },
+  "41d947cd-1f7c-4c33-b651-24ab220236a7": {
+    "id": "41d947cd-1f7c-4c33-b651-24ab220236a7",
+    "projectName": "Frontend",
+    "inputMode": "files",
+    "current": {
+      "label": "Current version",
+      "summary": {
+        "projectName": "Frontend",
+        "fileCount": 2,
+        "totalBytes": 52,
+        "languages": [
+          "JavaScript",
+          "TypeScript"
+        ],
+        "files": [
+          {
+            "path": "app.ts",
+            "size": 33,
+            "language": "TypeScript"
+          },
+          {
+            "path": "index.js",
+            "size": 19,
+            "language": "JavaScript"
+          }
+        ],
+        "folders": []
+      }
+    },
+    "previous": null,
+    "createdAt": "2026-08-13T17:06:53.834660+00:00"
+  },
+  "62d78ff3-51e3-4870-9218-27b39bfe1d31": {
+    "id": "62d78ff3-51e3-4870-9218-27b39bfe1d31",
+    "projectName": "JavaApp",
+    "inputMode": "zip",
+    "current": {
+      "label": "Current version",
+      "summary": {
+        "projectName": "JavaApp",
+        "fileCount": 2,
+        "totalBytes": 101,
+        "languages": [
+          "HTML",
+          "Java"
+        ],
+        "files": [
+          {
+            "path": "java-app/index.html",
+            "size": 38,
+            "language": "HTML"
+          },
+          {
+            "path": "java-app/src/Main.java",
+            "size": 63,
+            "language": "Java"
+          }
+        ],
+        "folders": [
+          "java-app",
+          "java-app/src"
+        ]
+      }
+    },
+    "previous": null,
+    "createdAt": "2026-08-13T17:06:53.900027+00:00"
+  },
+  "1718de40-fd5e-4b06-92f8-0ac6df267297": {
+    "id": "1718de40-fd5e-4b06-92f8-0ac6df267297",
+    "projectName": "ComparisonDemo",
+    "inputMode": "comparison",
+    "current": {
+      "label": "Current version",
+      "summary": {
+        "projectName": "ComparisonDemo",
+        "fileCount": 1,
+        "totalBytes": 12,
+        "languages": [
+          "Python"
+        ],
+        "files": [
+          {
+            "path": "main.py",
+            "size": 12,
+            "language": "Python"
+          }
+        ],
+        "folders": []
+      }
+    },
+    "previous": {
+      "label": "Previous version",
+      "summary": {
+        "projectName": "ComparisonDemo",
+        "fileCount": 1,
+        "totalBytes": 12,
+        "languages": [
+          "Python"
+        ],
+        "files": [
+          {
+            "path": "main.py",
+            "size": 12,
+            "language": "Python"
+          }
+        ],
+        "folders": []
+      }
+    },
+    "createdAt": "2026-08-13T17:06:53.917374+00:00"
+  }
+}

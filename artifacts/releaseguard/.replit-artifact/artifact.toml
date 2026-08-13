@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "ReleaseGuard"
+description = "An AI-powered pre-release risk detection platform foundation that ingests project files, detects supported languages, and summarizes project structure for future release analysis."
+version = "1.0.0"
+id = "artifacts/releaseguard"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24525
+
+[services.development]
+run = "pnpm --filter @workspace/releaseguard run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/releaseguard", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/releaseguard/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24525"
+BASE_PATH = "/"

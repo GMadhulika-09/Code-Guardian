@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: projects
+    description: Project ingestion and structure summaries
 paths:
   /healthz:
     get:
@@ -24,6 +26,55 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /projects/ingest:
+    post:
+      operationId: ingestProject
+      tags: [projects]
+      summary: Ingest a project and summarize its structure
+      description: Accepts a ZIP, multiple source files, pasted code, or previous/current versions for later comparison.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/ProjectIngestInput"
+      responses:
+        "200":
+          description: Project summary created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectIngestResponse"
+        "400":
+          description: Invalid project input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /projects/{projectId}:
+    get:
+      operationId: getProject
+      tags: [projects]
+      summary: Get a stored project summary
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Stored project summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectIngestResponse"
+        "404":
+          description: Project not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +84,103 @@ components:
           type: string
       required:
         - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    ProjectFile:
+      type: object
+      properties:
+        path:
+          type: string
+        size:
+          type: number
+        language:
+          type: string
+      required: [path, size, language]
+    ProjectSummary:
+      type: object
+      properties:
+        projectName:
+          type: string
+        fileCount:
+          type: number
+        totalBytes:
+          type: number
+        languages:
+          type: array
+          items:
+            type: string
+        files:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProjectFile"
+        folders:
+          type: array
+          items:
+            type: string
+      required: [projectName, fileCount, totalBytes, languages, files, folders]
+    ProjectVersion:
+      type: object
+      properties:
+        label:
+          type: string
+        summary:
+          $ref: "#/components/schemas/ProjectSummary"
+      required: [label, summary]
+    ProjectIngestResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        projectName:
+          type: string
+        inputMode:
+          type: string
+        current:
+          $ref: "#/components/schemas/ProjectVersion"
+        previous:
+          anyOf:
+            - $ref: "#/components/schemas/ProjectVersion"
+            - type: "null"
+        createdAt:
+          type: string
+      required: [id, projectName, inputMode, current, previous, createdAt]
+    ProjectIngestInput:
+      type: object
+      properties:
+        project_name:
+          type: string
+        input_mode:
+          type: string
+          enum: [zip, files, paste, comparison]
+        code:
+          type: string
+        code_filename:
+          type: string
+        previous_code:
+          type: string
+        previous_code_filename:
+          type: string
+        current_code:
+          type: string
+        current_code_filename:
+          type: string
+        archive:
+          type: string
+          format: binary
+        previous_archive:
+          type: string
+          format: binary
+        current_archive:
+          type: string
+          format: binary
+        files:
+          type: array
+          items:
+            type: string
+            format: binary
 

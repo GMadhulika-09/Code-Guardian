@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "export NODE_ENV=development && pnpm run build && pnpm run start",
-    "build": "node ./build.mjs",
-    "start": "node --enable-source-maps ./dist/index.mjs",
+    "dev": "python -m uvicorn python_app.main:app --host 0.0.0.0 --port ${PORT:-8080}",
+    "build": "python -m compileall python_app",
+    "start": "python -m uvicorn python_app.main:app --host 0.0.0.0 --port ${PORT:-8080}",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
