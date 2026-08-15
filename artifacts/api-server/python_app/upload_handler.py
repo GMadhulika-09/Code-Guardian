@@ -7,6 +7,8 @@ from io import BytesIO
 from pathlib import PurePosixPath
 from zipfile import BadZipFile, ZipFile
 
+from .language_detection import LANGUAGE_EXTENSIONS, detect_content_language
+
 
 MAX_UPLOAD_BYTES = 50 * 1024 * 1024
 MAX_FILES = 2_000
@@ -68,4 +70,13 @@ def from_paste(code: str, filename: str) -> list[SourceFile]:
     content = code.encode("utf-8")
     if len(content) > MAX_UPLOAD_BYTES:
         raise ValueError("Pasted code is larger than the 50 MB upload limit.")
-    return [SourceFile(_safe_path(filename or "main.py"), content)]
+
+    detected_language = detect_content_language(content)
+    safe_filename = _safe_path(filename or "snippet")
+    if detected_language != "Unknown":
+        supplied_path = PurePosixPath(safe_filename)
+        detected_suffix = LANGUAGE_EXTENSIONS[detected_language]
+        detected_name = f"{supplied_path.stem or 'snippet'}{detected_suffix}"
+        safe_filename = str(supplied_path.with_name(detected_name))
+
+    return [SourceFile(safe_filename, content)]
