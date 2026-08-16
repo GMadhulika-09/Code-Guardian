@@ -9,6 +9,7 @@ from uuid import uuid4
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
+from .diff_analysis import analyze_versions, unavailable_change_analysis
 from .persistence import get_project, save_project
 from .structure_parser import summarize_project
 from .upload_handler import (
@@ -65,7 +66,7 @@ async def _build_version(
     code_filename: str | None,
     uploads: list[UploadFile] | None,
     fallback_name: str,
-) -> tuple[str, dict]:
+) -> tuple[str, dict, list[SourceFile]]:
     archive_data = await _read_upload(archive)
     if archive_data:
         archive_name, content = archive_data
@@ -85,7 +86,7 @@ async def _build_version(
 
     if not source_files:
         raise ValueError("Add a ZIP, at least one file, or pasted code before analyzing.")
-    return resolved_name, summarize_project(resolved_name, source_files)
+    return resolved_name, summarize_project(resolved_name, source_files), source_files
 
 
 @app.get("/api/healthz")
@@ -113,15 +114,20 @@ async def ingest_project(
 
     try:
         if input_mode == "comparison":
-            previous_name, previous_summary = await _build_version(
-                project_name,
-                previous_archive,
-                previous_code,
-                previous_code_filename,
-                None,
-                "previous-version",
-            )
-            current_name, current_summary = await _build_version(
+            previous_name = ""
+            previous_summary = None
+            previous_files: list[SourceFile] = []
+            has_previous_input = bool(previous_archive or (previous_code and previous_code.strip()))
+            if has_previous_input:
+                previous_name, previous_summary, previous_files = await _build_version(
+                    project_name,
+                    previous_archive,
+                    previous_code,
+                    previous_code_filename,
+                    None,
+                    "previous-version",
+                )
+            current_name, current_summary, current_files = await _build_version(
                 project_name,
                 current_archive or archive,
                 current_code if current_code is not None else code,
@@ -130,9 +136,10 @@ async def ingest_project(
                 "current-version",
             )
             project_name = project_name.strip() or current_name or previous_name
-            previous = {"label": "Previous version", "summary": previous_summary}
+            previous = {"label": "Previous version", "summary": previous_summary} if previous_summary else None
+            changes = analyze_versions(previous_files, current_files) if previous_files else unavailable_change_analysis()
         else:
-            resolved_name, current_summary = await _build_version(
+            resolved_name, current_summary, _ = await _build_version(
                 project_name,
                 archive,
                 code,
@@ -142,6 +149,7 @@ async def ingest_project(
             )
             project_name = resolved_name
             previous = None
+            changes = unavailable_change_analysis()
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -151,6 +159,7 @@ async def ingest_project(
         "inputMode": input_mode,
         "current": {"label": "Current version", "summary": current_summary},
         "previous": previous,
+        "changes": changes,
         "createdAt": datetime.now(timezone.utc).isoformat(),
     }
     return save_project(project)

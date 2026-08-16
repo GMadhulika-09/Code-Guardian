@@ -6,7 +6,15 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './changeAnalysis';
+export * from './changeSymbol';
+export * from './changeSymbolChange';
+export * from './changeSymbolKind';
+export * from './dependencyChange';
+export * from './dependencyChangeChange';
 export * from './errorResponse';
+export * from './fileChange';
+export * from './fileChangeStatus';
 export * from './healthStatus';
 export * from './projectFile';
 export * from './projectIngestInput';

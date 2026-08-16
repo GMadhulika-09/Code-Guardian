@@ -33,12 +33,87 @@ export interface ProjectVersion {
   summary: ProjectSummary;
 }
 
+export type ChangeSymbolKind = typeof ChangeSymbolKind[keyof typeof ChangeSymbolKind];
+
+
+export const ChangeSymbolKind = {
+  function: 'function',
+  class: 'class',
+} as const;
+
+export type ChangeSymbolChange = typeof ChangeSymbolChange[keyof typeof ChangeSymbolChange];
+
+
+export const ChangeSymbolChange = {
+  added: 'added',
+  removed: 'removed',
+  modified: 'modified',
+} as const;
+
+export interface ChangeSymbol {
+  name: string;
+  kind: ChangeSymbolKind;
+  change: ChangeSymbolChange;
+}
+
+export type FileChangeStatus = typeof FileChangeStatus[keyof typeof FileChangeStatus];
+
+
+export const FileChangeStatus = {
+  added: 'added',
+  removed: 'removed',
+  modified: 'modified',
+} as const;
+
+export interface FileChange {
+  path: string;
+  status: FileChangeStatus;
+  language: string;
+  /** @nullable */
+  previousSize: number | null;
+  /** @nullable */
+  currentSize: number | null;
+  linesAdded: number;
+  linesRemoved: number;
+  symbols: ChangeSymbol[];
+  symbolAnalysisAvailable: boolean;
+  /** @nullable */
+  symbolAnalysisMessage: string | null;
+}
+
+export type DependencyChangeChange = typeof DependencyChangeChange[keyof typeof DependencyChangeChange];
+
+
+export const DependencyChangeChange = {
+  added: 'added',
+  removed: 'removed',
+} as const;
+
+export interface DependencyChange {
+  value: string;
+  change: DependencyChangeChange;
+  file: string;
+}
+
+export interface ChangeAnalysis {
+  available: boolean;
+  message: string;
+  filesAdded: number;
+  filesRemoved: number;
+  filesModified: number;
+  linesAdded: number;
+  linesRemoved: number;
+  fileChanges: FileChange[];
+  dependencyChanges: DependencyChange[];
+}
+
 export interface ProjectIngestResponse {
   id: string;
   projectName: string;
   inputMode: string;
   current: ProjectVersion;
   previous: ProjectVersion | null;
+  changes?: ChangeAnalysis | null;
   createdAt: string;
 }
 

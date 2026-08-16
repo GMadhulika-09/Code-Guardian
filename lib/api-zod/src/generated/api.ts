@@ -70,6 +70,36 @@ export const IngestProjectResponse = zod.object({
   "folders": zod.array(zod.string())
 })
 }),zod.null()]),
+  "changes": zod.union([zod.object({
+  "available": zod.boolean(),
+  "message": zod.string(),
+  "filesAdded": zod.number(),
+  "filesRemoved": zod.number(),
+  "filesModified": zod.number(),
+  "linesAdded": zod.number(),
+  "linesRemoved": zod.number(),
+  "fileChanges": zod.array(zod.object({
+  "path": zod.string(),
+  "status": zod.enum(['added', 'removed', 'modified']),
+  "language": zod.string(),
+  "previousSize": zod.number().nullable(),
+  "currentSize": zod.number().nullable(),
+  "linesAdded": zod.number(),
+  "linesRemoved": zod.number(),
+  "symbols": zod.array(zod.object({
+  "name": zod.string(),
+  "kind": zod.enum(['function', 'class']),
+  "change": zod.enum(['added', 'removed', 'modified'])
+})),
+  "symbolAnalysisAvailable": zod.boolean(),
+  "symbolAnalysisMessage": zod.string().nullable()
+})),
+  "dependencyChanges": zod.array(zod.object({
+  "value": zod.string(),
+  "change": zod.enum(['added', 'removed']),
+  "file": zod.string()
+}))
+}),zod.null()]).optional(),
   "createdAt": zod.string()
 })
 
@@ -115,6 +145,36 @@ export const GetProjectResponse = zod.object({
   "folders": zod.array(zod.string())
 })
 }),zod.null()]),
+  "changes": zod.union([zod.object({
+  "available": zod.boolean(),
+  "message": zod.string(),
+  "filesAdded": zod.number(),
+  "filesRemoved": zod.number(),
+  "filesModified": zod.number(),
+  "linesAdded": zod.number(),
+  "linesRemoved": zod.number(),
+  "fileChanges": zod.array(zod.object({
+  "path": zod.string(),
+  "status": zod.enum(['added', 'removed', 'modified']),
+  "language": zod.string(),
+  "previousSize": zod.number().nullable(),
+  "currentSize": zod.number().nullable(),
+  "linesAdded": zod.number(),
+  "linesRemoved": zod.number(),
+  "symbols": zod.array(zod.object({
+  "name": zod.string(),
+  "kind": zod.enum(['function', 'class']),
+  "change": zod.enum(['added', 'removed', 'modified'])
+})),
+  "symbolAnalysisAvailable": zod.boolean(),
+  "symbolAnalysisMessage": zod.string().nullable()
+})),
+  "dependencyChanges": zod.array(zod.object({
+  "value": zod.string(),
+  "change": zod.enum(['added', 'removed']),
+  "file": zod.string()
+}))
+}),zod.null()]).optional(),
   "createdAt": zod.string()
 })
 

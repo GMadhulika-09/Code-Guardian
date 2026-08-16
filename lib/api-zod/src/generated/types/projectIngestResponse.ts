@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { ChangeAnalysis } from './changeAnalysis';
 import type { ProjectVersion } from './projectVersion';
 
 export interface ProjectIngestResponse {
@@ -13,5 +14,6 @@ export interface ProjectIngestResponse {
   inputMode: string;
   current: ProjectVersion;
   previous: ProjectVersion | null;
+  changes?: ChangeAnalysis | null;
   createdAt: string;
 }

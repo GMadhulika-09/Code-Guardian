@@ -131,6 +131,82 @@ components:
         summary:
           $ref: "#/components/schemas/ProjectSummary"
       required: [label, summary]
+    ChangeSymbol:
+      type: object
+      properties:
+        name:
+          type: string
+        kind:
+          type: string
+          enum: [function, class]
+        change:
+          type: string
+          enum: [added, removed, modified]
+      required: [name, kind, change]
+    FileChange:
+      type: object
+      properties:
+        path:
+          type: string
+        status:
+          type: string
+          enum: [added, removed, modified]
+        language:
+          type: string
+        previousSize:
+          type: ["number", "null"]
+        currentSize:
+          type: ["number", "null"]
+        linesAdded:
+          type: number
+        linesRemoved:
+          type: number
+        symbols:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChangeSymbol"
+        symbolAnalysisAvailable:
+          type: boolean
+        symbolAnalysisMessage:
+          type: ["string", "null"]
+      required: [path, status, language, previousSize, currentSize, linesAdded, linesRemoved, symbols, symbolAnalysisAvailable, symbolAnalysisMessage]
+    DependencyChange:
+      type: object
+      properties:
+        value:
+          type: string
+        change:
+          type: string
+          enum: [added, removed]
+        file:
+          type: string
+      required: [value, change, file]
+    ChangeAnalysis:
+      type: object
+      properties:
+        available:
+          type: boolean
+        message:
+          type: string
+        filesAdded:
+          type: number
+        filesRemoved:
+          type: number
+        filesModified:
+          type: number
+        linesAdded:
+          type: number
+        linesRemoved:
+          type: number
+        fileChanges:
+          type: array
+          items:
+            $ref: "#/components/schemas/FileChange"
+        dependencyChanges:
+          type: array
+          items:
+            $ref: "#/components/schemas/DependencyChange"
+      required: [available, message, filesAdded, filesRemoved, filesModified, linesAdded, linesRemoved, fileChanges, dependencyChanges]
     ProjectIngestResponse:
       type: object
       properties:
@@ -145,6 +221,10 @@ components:
         previous:
           anyOf:
             - $ref: "#/components/schemas/ProjectVersion"
+            - type: "null"
+        changes:
+          anyOf:
+            - $ref: "#/components/schemas/ChangeAnalysis"
             - type: "null"
         createdAt:
           type: string

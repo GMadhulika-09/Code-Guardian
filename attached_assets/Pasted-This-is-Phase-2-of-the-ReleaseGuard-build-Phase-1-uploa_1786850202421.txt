@@ -1,0 +1,12 @@
+This is Phase 2 of the ReleaseGuard build. Phase 1 (upload, language detection, project structure parsing, dashboard shell) is working and confirmed correct — do not rewrite or restructure that code. Only add new functionality for this phase.
+Goal: Build the diff/change analysis engine that compares a "previous version" and "current version" of a project (already supported as an input method from Phase 1) and extracts what changed.
+What to build:
+
+1. File-level diff — compare the previous and current version's file lists: which files were added, removed, or modified.
+2. Line-level diff — for modified files, calculate lines added and lines removed (standard diff, like `git diff` output).
+3. Function/class-level change detection — for supported languages (start with Python, JavaScript, TypeScript, Java at minimum), parse modified files well enough to identify which specific functions or classes were changed, added, or removed. This doesn't need to be perfect for every language yet — where precise parsing isn't feasible, fall back gracefully (e.g. "function-level detail not available for this language yet") rather than guessing.
+4. Dependency changes — detect if dependency/import statements changed (e.g. new imports added, package files like `requirements.txt`, `package.json` modified).
+5. Display results — add a "Changes" section to the dashboard showing: files changed (added/removed/modified), lines added/removed per file, functions/classes affected, and dependency changes. This replaces the current empty state, but keep the existing "Risk Score" and "Recommended Tests" sections as future-phase placeholders still — don't touch those yet.
+6. Handle single-version uploads gracefully — if only one version is provided (no previous version to compare), clearly explain in the UI that diff analysis requires two versions or Git history, rather than showing broken or empty diff data.
+
+Test this yourself with at least two different before/after code pairs (e.g. modify a function, add a new file, remove a dependency) and confirm the diff output is accurate before telling me it's done. yesterday u this prompt but i told i did not paste because credits over now what shall i paste give me
