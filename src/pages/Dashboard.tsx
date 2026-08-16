@@ -8,63 +8,27 @@ import Button from '@/components/ui/button';
 import { GitCompareArrows } from 'lucide-react';
 
 function Dashboard() {
-  // Mock ingest result for demonstration; in a real app this would come from useIngestProject
-  const mockResult = {
-    projectName: 'Sample Project',
-    current: {
-      label: 'Current version',
-      summary: {
-        projectName: 'Sample Project',
-        fileCount: 2,
-        totalBytes: 52,
-        languages: ['JavaScript', 'TypeScript'],
-        files: [
-          { path: 'app.ts', size: 33, language: 'TypeScript' },
-          { path: 'index.js', size: 19, language: 'JavaScript' },
-        ],
-        folders: [],
-      },
-    },
-    previous: null,
-    changes: {
-      fileChanges: [
-        {
-          path: 'app.ts',
-          status: 'modified',
-          language: 'TypeScript',
-          previousSize: 33,
-          currentSize: 33,
-          linesAdded: 5,
-          linesRemoved: 2,
-          symbols: [
-            {
-              name: 'someFunction',
-              kind: 'function',
-              change: 'modified',
-              body: 'function riskyCode() {\\n  // does something unsafe\\n  return data;\\n}',
-            },
-          ],
-          symbolAnalysisAvailable: true,
-          symbolAnalysisMessage: 'Potential security vulnerability detected in riskyCode.',
-        },
-      ],
-    },
-    createdAt: '2026-08-13T17:06:53.834660+00:00',
-  };
+  // Use real ingest result from API
+  const ingest = useIngestProject();
+  const [result, setResult] = useState<ProjectIngestResponse | null>(null);
+  const [fixedFindings, setFixedFindings] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (!result) return;
+    setFixedFindings(new Set(result.changes?.fileChanges?.map(f => f.path) || []));
+  }, [result]);
 
   const findings = useMemo(() => {
-    return mockResult?.changes?.fileChanges ?? [];
-  }, [mockResult]);
+    return result?.changes?.fileChanges ?? [];
+  }, [result]);
 
-  const [editingFinding, setEditingFinding] = useState<string | null>(null);
-  const fixedFindings = useState<Set<string>>(new Set());
-
-  const remainingRisk = findings.filter((f) => !fixedFindings.get(f.path)).length;
+  const remainingRisk = findings.filter((f) => !fixedFindings.has(f.path)).length;
 
   const handleApplyFix = (path: string) => {
     const newFixed = new Set(fixedFindings);
     newFixed.add(path);
-    // In a real app you would update state that persists across renders
+    setFixedFindings(newFixed);
+    // In a real app, you'd update the code here
     console.log('Applied fix for', path);
   };
 
