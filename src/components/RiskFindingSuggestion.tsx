@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Dialog, DialogOverlay, DialogContent, DialogHeader, DialogTitle, DialogButton, DialogFooter } from '@radix-ui/react-dialog';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui';
+import { Dialog, DialogOverlay, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@radix-ui/react-dialog';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui';
 import { cn } from '@/lib/utils';
 
 type Finding = {
@@ -15,7 +15,11 @@ type Finding = {
   symbolAnalysisMessage?: string;
 };
 
-export default function RiskFindingSuggestion({ finding, onClose, onApply }: {
+export default function RiskFindingSuggestion({
+  finding,
+  onClose,
+  onApply,
+}: {
   finding: Finding;
   onClose: () => void;
   onApply: () => void;
@@ -26,9 +30,9 @@ export default function RiskFindingSuggestion({ finding, onClose, onApply }: {
 
   if (!isOpen) return null;
 
-  // Mock diff content based on the first symbol's body
+  // Mock original and fixed code snippets based on the first symbol's body
   const originalSnippet = finding.symbols?.[0]?.body?.slice(0, 150).join(' ') ?? '...';
-  const fixedSnippet = finding.symbols?.[0]?.body?.replace(/risky|dangerous|exposed|vulnerable/i, 'safe') ?? '...';
+  const fixedSnippet = finding.symbols?.[0]?.body?.replace(/risky|dangerous|exposed|vulnerable/gi, 'safe') ?? '...';
   const explanation = finding.symbolAnalysisMessage ?? 'A potential risk has been identified.';
 
   return (
@@ -72,16 +76,22 @@ export default function RiskFindingSuggestion({ finding, onClose, onApply }: {
             </p>
           </CardContent>
         </Card>
-      </DialogContent>
 
-      <DialogFooter className="flex justify-end gap-2">
-        <Button onClick={onApply} className="bg-primary text-primary-foreground">
-          Apply Fix
-        </Button>
-        <Button onClick={onClose} className="border border-destructive/50 hover:bg-destructive/50">
-          Reject
-        </Button>
-      </DialogFooter>
+        <DialogFooter className="flex justify-end gap-2 mt-4">
+          <button
+            onClick={onApply}
+            className="px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90"
+          >
+            Apply Fix
+          </button>
+          <button
+            onClick={onClose}
+            className="px-4 py-2 rounded-md border border-destructive/50 text-sm font-medium hover:bg-destructive/10"
+          >
+            Reject
+          </button>
+        </DialogFooter>
+      </DialogContent>
     </Dialog>
   );
 }
